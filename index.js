@@ -31,3 +31,15 @@ let posts = [
 app.get("/posts", (req, res) => {
   res.render("index.ejs", { posts });
 });
+
+// ✅ Route to show form
+app.get("/posts/new", (req, res) => {
+  res.render("new.ejs");
+});
+
+// ✅ Route to handle form submission
+app.post("/posts", (req, res) => {
+  const { username, content } = req.body;
+  posts.push({ username, content }); // add new data
+  res.redirect("./posts");
+});
