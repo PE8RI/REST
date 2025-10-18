@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Edit</title>
+</head>
+<body>
+  <h2>Edit Content</h2>
+  <p>Post ID: <%= post.id %></p>
+  <p>Username: <%= post.username %></p>
+
+  <!-- ✅ Added / before posts -->
+  <!-- ✅ Added name="content" to textarea -->
+  <!-- ✅ Fixed cols attribute spelling -->
+  <form method="POST" action="/posts/<%= post.id %>?_method=PATCH">
+    <textarea name="content" rows="10" cols="35"><%= post.content %></textarea>
+    <button type="submit">Submit</button>
+  </form>
+</body>
+</html>
